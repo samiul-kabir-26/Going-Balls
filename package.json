@@ -1,0 +1,21 @@
+{
+  "name": "going-balls-js",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Fast-paced 3D physics rolling-ball arcade platformer built with Three.js and cannon-es",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "cannon-es": "^0.20.0",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0",
+    "vitest": "^2.1.8"
+  }
+}
