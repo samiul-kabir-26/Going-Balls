@@ -24,10 +24,16 @@ export class SaveManager {
   constructor(storage) {
     if (storage) {
       this.storage = storage;
-    } else if (typeof window !== 'undefined' && window.localStorage) {
-      this.storage = window.localStorage;
     } else {
-      this.storage = createMemoryStorage();
+      let winStorage = null;
+      try {
+        if (typeof window !== 'undefined' && window.localStorage) {
+          winStorage = window.localStorage;
+        }
+      } catch {
+        // Sandboxed iframes without allow-same-origin throw SecurityError on localStorage
+      }
+      this.storage = winStorage || createMemoryStorage();
     }
 
     this.data = this._load();
